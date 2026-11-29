@@ -328,6 +328,34 @@
     --h1:linear-gradient(#27345a,#1b2644 40%);--h1b:#324270;--h2:linear-gradient(#1f2a4d,#151d3a 50%);--h2b:#2a3a68;
     --tuftFilter:brightness(.45) hue-rotate(40deg);--tuftOp:1;--rockFilter:brightness(.82);--shadow:rgba(0,0,10,.5);--starsOp:1}
 
+
+  .rainbow{position:absolute;left:-14%;top:16%;width:70vw;height:70vw;border-radius:50%;opacity:.9;
+    box-shadow:inset 0 0 0 1.6vw #ff4d4d,inset 0 0 0 3.2vw #ff9a3d,inset 0 0 0 4.8vw #ffd93d,inset 0 0 0 6.4vw #4cd964,inset 0 0 0 8vw #3a86ff,inset 0 0 0 9.6vw #9b5de5}
+  .emo{position:absolute;top:-20px;line-height:1;animation:leaffall linear infinite}
+  .flag{position:absolute;width:46px;height:28px;margin-top:-46px;border:2px solid var(--ink);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .flag::after{content:"";position:absolute;left:-5px;top:-3px;width:3px;height:50px;background:#6b4b2a;border-radius:2px}
+  .flagCA{background:linear-gradient(90deg,#d52b1e 0 25%,#fff 25% 75%,#d52b1e 75%)}
+  .flagUS{background:repeating-linear-gradient(#d52b1e 0 2.4px,#fff 2.4px 4.8px)}
+  .flagUS::before{content:"";position:absolute;left:0;top:0;width:20px;height:15px;background:radial-gradient(#fff 1px,transparent 1.6px) 0 0/4.5px 4.5px,#2a3a8a}
+  #scene[data-env=stpatrick]{--sky:linear-gradient(#7fd8ff 0%,#d4f5d0 60%,#f4ffd9 100%);--cloud:#fff;--cloudShadow:rgba(120,200,150,.5);
+    --h1:linear-gradient(#3fcf5a,#25b043 40%);--h1b:#5be07a;--h2:linear-gradient(#1fa04a,#128a3a 50%);--h2b:#38c262;
+    --tuftFilter:hue-rotate(-12deg) saturate(1.3) brightness(1.05);--shadow:rgba(10,80,30,.4)}
+  #scene[data-env=thanksgiving]{--sky:linear-gradient(#e9a35a 0%,#f6cf9a 60%,#fbe6c4 100%);--sunBg:radial-gradient(circle at 40% 40%,#fff0b8,#ff9a2e 65%);
+    --sunGlow:0 0 0 10px rgba(255,170,70,.25),0 0 60px 20px rgba(255,150,60,.5);--cloud:#fff1de;--cloudShadow:rgba(200,140,90,.5);
+    --h1:linear-gradient(#c98a3a,#b27526 40%);--h1b:#dea352;--h2:linear-gradient(#9c5a22,#84491a 50%);--h2b:#b8742f;
+    --tuftFilter:hue-rotate(-75deg) saturate(1.3) brightness(.95);--shadow:rgba(80,40,10,.4)}
+  #scene[data-env=thanksgiving] .trees{filter:hue-rotate(-95deg) saturate(1.6) brightness(1.05)}
+  #scene[data-env=aprilfools]{--sky:linear-gradient(#ff6bd6 0%,#ffe14d 55%,#4de1ff 100%);--sunBg:radial-gradient(circle at 40% 40%,#fff,#ff3b9a 70%);
+    --sunGlow:0 0 0 10px rgba(255,80,170,.25),0 0 60px 20px rgba(255,80,170,.5);--cloud:#fff;--cloudShadow:rgba(200,80,200,.4);
+    --h1:linear-gradient(#ff9a3d,#ff6a1f 40%);--h1b:#ffb86b;--h2:linear-gradient(#9b5de5,#7a3fc9 50%);--h2b:#b58af0;--tuftFilter:hue-rotate(200deg) saturate(1.4);--shadow:rgba(90,20,120,.4)}
+  #scene[data-env=aprilfools] .hill{animation:hueSpin 9s linear infinite}
+  @keyframes hueSpin{to{filter:hue-rotate(360deg)}}
+  #scene[data-env=canadaday]{--sky:linear-gradient(#4fb0f2 0%,#bfe6ff 60%,#fff 100%);--cloud:#fff;--cloudShadow:rgba(150,190,230,.5);
+    --h1:linear-gradient(#8fd05a,#74b843 40%);--h1b:#9bd96a;--h2:linear-gradient(#6aa636,#55902a 50%);--h2b:#7bb94a}
+  #scene[data-env=independence]{--sky:linear-gradient(#0b1a4a 0%,#3b3a8a 55%,#d9567a 100%);--sunOp:0;--cloud:#4a4a96;--cloudShadow:rgba(10,10,50,.5);--cloudOp:.8;
+    --h1:linear-gradient(#2c4a5a,#1f3a48 40%);--h1b:#3a5c70;--h2:linear-gradient(#233a52,#18283e 50%);--h2b:#2e4a68;
+    --tuftFilter:brightness(.5) hue-rotate(40deg);--rockFilter:brightness(.85);--shadow:rgba(0,0,15,.5);--starsOp:1}
+
   /* top bar */
   #top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;gap:12px;align-items:flex-start;
     justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0}
@@ -726,7 +754,7 @@
     if(hashMemo[key] === undefined) hashMemo[key] = hq(s) === want;
     return hashMemo[key];
   }
-  var QA = "abb4930bcd8b1f07b0b579e48987ce94489da3e95db857d4b4690cbeb8ffc81a", QB = "822ecf4622bb372be5752518835d51f0721f954b46ecbb0600ba59473371520a", QC = "fe9c7467b16a2a74fb61aca49a3203548aa6f61f86b1ec2224099558fdf4c17b", QD = "8e536ce1612776fc6043b44db69e7c730cbc660c148526e0c39842fc817fb93b", QE = "5f11c3b72c9850571316529fc5271590bf05bcb371a318f034a3b3f4d71128ee";
+  var QA = "abb4930bcd8b1f07b0b579e48987ce94489da3e95db857d4b4690cbeb8ffc81a", QB = "822ecf4622bb372be5752518835d51f0721f954b46ecbb0600ba59473371520a", QC = "fe9c7467b16a2a74fb61aca49a3203548aa6f61f86b1ec2224099558fdf4c17b", QD = "3696176e12ee39d2225ccec847b3e516b17b3e2e6116d100c851f839eb99cc20", QE = "5f11c3b72c9850571316529fc5271590bf05bcb371a318f034a3b3f4d71128ee";
   function scanTaps(){                                   // checks every new tap number against the stored fingerprint
     for(var i = (state.tz | 0) + 1; i <= state.taps; i++) if(hq("n|" + i) === QA) state.bz = 1;
     state.tz = state.taps;
@@ -796,9 +824,15 @@
     {id:"halloween",name:"Halloween",icon:"🎃", sw:"linear-gradient(#150a2b,#4a1d5e 55%,#e0742c)"},
     {id:"valentine",name:"Valentine's Day",icon:"💝", sw:"linear-gradient(#ff8fb8,#ffc2d8 60%,#f291b4 60%)"},
     {id:"easter",  name:"Easter",icon:"🐣", sw:"linear-gradient(#9fd8ff,#fff6d6 55%,#98dc78 55%)"},
-    {id:"newyear", name:"New Year",icon:"🎆", sw:"linear-gradient(#050a24,#3a2a6a)"}
+    {id:"newyear", name:"New Year",icon:"🎆", sw:"linear-gradient(#050a24,#3a2a6a)"},
+    {id:"stpatrick",name:"St. Patrick's Day",icon:"☘️", sw:"linear-gradient(#7fd8ff,#d4f5d0 50%,#25b043 50%)"},
+    {id:"aprilfools",name:"April Fools",icon:"🤡", sw:"linear-gradient(#ff6bd6,#ffe14d 55%,#4de1ff)"},
+    {id:"canadaday",name:"Canada Day",icon:"🍁", sw:"linear-gradient(90deg,#d52b1e 25%,#fff 25% 75%,#d52b1e 75%)"},
+    {id:"independence",name:"Independence Day",icon:"🗽", sw:"linear-gradient(#0b1a4a,#3b3a8a 55%,#d9567a)"},
+    {id:"thanksgiving",name:"Thanksgiving",icon:"🦃", sw:"linear-gradient(#e9a35a,#f6cf9a 55%,#b27526 55%)"}
   ];
-  var SEASONAL = ["christmas","halloween","valentine","easter","newyear"];
+  var SEASONAL = ["christmas","halloween","valentine","easter","newyear","stpatrick","aprilfools","canadaday","independence","thanksgiving"];
+  function nthDow(y,m,dow,n){ var d = new Date(y,m,1), off = (dow - d.getDay() + 7) % 7; return new Date(y,m,1+off+7*(n-1)); }
   function easterDate(y){ var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
   function seasonNow(id){
     var d = new Date(), md = (d.getMonth()+1)*100 + d.getDate();
@@ -806,6 +840,14 @@
     if(id === "valentine") return md >= 207 && md <= 214;
     if(id === "christmas") return md >= 1201 && md <= 1226;
     if(id === "newyear") return md >= 1228 || md <= 102;
+    if(id === "stpatrick") return md >= 310 && md <= 317;
+    if(id === "aprilfools") return md >= 331 && md <= 402;
+    if(id === "canadaday") return md >= 628 && md <= 702;
+    if(id === "independence") return md >= 630 && md <= 705;
+    if(id === "thanksgiving"){
+      var t1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()), ca = nthDow(d.getFullYear(), 9, 1, 2), us = nthDow(d.getFullYear(), 10, 4, 4);
+      return [ca, us].some(function(h){ var df = Math.round((t1 - h)/DAY); return df >= -5 && df <= 1; });
+    }
     if(id === "easter"){ var e = easterDate(d.getFullYear()), t0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()), df = Math.round((t0 - e)/DAY); return df >= -7 && df <= 1; }
     return false;
   }
@@ -866,6 +908,14 @@
   var EXTRA8_TR = {"fr": ["Réactions", "Série quotidienne : {0}", "Succès", "Succès débloqué : {0}", "{0} sur {1} débloqués", "Premier clic", "Touche ton rocher une fois.", "Maître du clic", "Touche ton rocher 100 fois.", "Un jour", "Atteins 1 jour.", "Une semaine", "Atteins 7 jours.", "Premier ami", "Attrape ton premier visiteur.", "Collectionneur", "Attrape 10 visiteurs différents.", "Rocher stylé", "Porte un chapeau, des lunettes et un collier en même temps.", "Explorateur", "Visite 8 environnements différents.", "Esprit d'équipe", "Rejoins une salle multijoueur.", "Série en feu", "Connecte-toi 3 jours de suite.", "Souris !", "Prends une photo de ton rocher.", "Maître d'animal", "Choisis un animal de compagnie.", "Choisir comme animal", "Retirer l'animal", "Choisir {0} comme animal ?", "Confirmer", "Ton animal : {0}", "Animal retiré", "{0} est maintenant ton animal !", "Halloween", "Saint-Valentin", "Pâques", "Nouvel An", "Événements saisonniers", "En ce moment !", "Cœurs", "Confettis", "Noël"], "es": ["Reacciones", "Racha diaria: {0}", "Logros", "Logro desbloqueado: {0}", "{0} de {1} desbloqueados", "Primer toque", "Toca tu roca una vez.", "Maestro del toque", "Toca tu roca 100 veces.", "Un día", "Llega a 1 día.", "Una semana", "Llega a 7 días.", "Primer amigo", "Atrapa a tu primer visitante.", "Coleccionista", "Atrapa 10 visitantes distintos.", "Roca a la moda", "Lleva sombrero, gafas y collar a la vez.", "Explorador", "Visita 8 entornos distintos.", "Jugador de equipo", "Únete a una sala multijugador.", "Racha caliente", "Entra 3 días seguidos.", "¡Sonríe!", "Hazle una foto a tu roca.", "Dueño de mascota", "Elige una mascota.", "Poner de mascota", "Quitar mascota", "¿Poner a {0} como tu mascota?", "Confirmar", "Tu mascota: {0}", "Mascota quitada", "¡{0} es ahora tu mascota!", "Halloween", "San Valentín", "Pascua", "Año Nuevo", "Eventos de temporada", "¡Ahora!", "Corazones", "Confeti", "Navidad"], "pt": ["Reações", "Sequência diária: {0}", "Conquistas", "Conquista desbloqueada: {0}", "{0} de {1} desbloqueadas", "Primeiro toque", "Toque na sua pedra uma vez.", "Mestre do toque", "Toque na sua pedra 100 vezes.", "Um dia", "Chegue a 1 dia.", "Uma semana", "Chegue a 7 dias.", "Primeiro amigo", "Pegue seu primeiro visitante.", "Colecionador", "Pegue 10 visitantes diferentes.", "Pedra estilosa", "Use chapéu, óculos e colar ao mesmo tempo.", "Explorador", "Visite 8 ambientes diferentes.", "Jogador de equipe", "Entre numa sala multijogador.", "Sequência quente", "Entre 3 dias seguidos.", "Sorria!", "Tire uma foto da sua pedra.", "Dono de pet", "Escolha um pet.", "Definir como pet", "Remover pet", "Definir {0} como seu pet?", "Confirmar", "Seu pet: {0}", "Pet removido", "{0} agora é seu pet!", "Halloween", "Dia dos Namorados", "Páscoa", "Ano Novo", "Eventos sazonais", "Agora!", "Corações", "Confete", "Natal"], "de": ["Reaktionen", "Tägliche Serie: {0}", "Erfolge", "Erfolg freigeschaltet: {0}", "{0} von {1} freigeschaltet", "Erster Tipp", "Tippe einmal auf deinen Stein.", "Tipp-Meister", "Tippe 100-mal auf deinen Stein.", "Ein Tag alt", "Erreiche 1 Tag.", "Eine Woche alt", "Erreiche 7 Tage.", "Erster Freund", "Fange deinen ersten Besucher.", "Sammler", "Fange 10 verschiedene Besucher.", "Mode-Stein", "Trage gleichzeitig Hut, Brille und Kette.", "Entdecker", "Besuche 8 verschiedene Umgebungen.", "Teamplayer", "Tritt einem Mehrspieler-Raum bei.", "Heiße Serie", "Logge dich 3 Tage hintereinander ein.", "Bitte lächeln", "Mach ein Foto von deinem Stein.", "Haustierbesitzer", "Wähle ein Haustier.", "Als Haustier wählen", "Haustier entfernen", "{0} als Haustier wählen?", "Bestätigen", "Dein Haustier: {0}", "Haustier entfernt", "{0} ist jetzt dein Haustier!", "Halloween", "Valentinstag", "Ostern", "Neujahr", "Saisonale Events", "Jetzt!", "Herzen", "Konfetti", "Weihnachten"], "it": ["Reazioni", "Serie giornaliera: {0}", "Obiettivi", "Obiettivo sbloccato: {0}", "{0} su {1} sbloccati", "Primo tocco", "Tocca il tuo sasso una volta.", "Maestro del tocco", "Tocca il tuo sasso 100 volte.", "Un giorno", "Raggiungi 1 giorno.", "Una settimana", "Raggiungi 7 giorni.", "Primo amico", "Cattura il tuo primo visitatore.", "Collezionista", "Cattura 10 visitatori diversi.", "Sasso alla moda", "Indossa cappello, occhiali e collana insieme.", "Esploratore", "Visita 8 ambienti diversi.", "Giocatore di squadra", "Entra in una stanza multigiocatore.", "Serie rovente", "Accedi 3 giorni di fila.", "Sorridi!", "Fai una foto al tuo sasso.", "Padrone di animale", "Scegli un animale.", "Imposta come animale", "Rimuovi animale", "Impostare {0} come tuo animale?", "Conferma", "Il tuo animale: {0}", "Animale rimosso", "{0} è ora il tuo animale!", "Halloween", "San Valentino", "Pasqua", "Capodanno", "Eventi stagionali", "Ora!", "Cuori", "Coriandoli", "Natale"], "zh": ["表情互动", "每日连续：{0}", "成就", "成就解锁：{0}", "已解锁 {0}/{1}", "第一次点击", "点击你的石头一次。", "点击大师", "点击你的石头 100 次。", "满一天", "达到 1 天。", "满一周", "达到 7 天。", "第一个朋友", "抓到第一位访客。", "收藏家", "抓到 10 种不同的访客。", "时尚石头", "同时戴上帽子、眼镜和项链。", "探险家", "造访 8 种不同的环境。", "团队玩家", "加入一个多人房间。", "连续登录", "连续登录 3 天。", "笑一个", "给你的石头拍张照片。", "宠物主人", "选择一只宠物。", "设为宠物", "移除宠物", "把 {0} 设为你的宠物吗？", "确认", "你的宠物：{0}", "宠物已移除", "{0} 现在是你的宠物了！", "万圣节", "情人节", "复活节", "新年", "节日活动", "现在！", "爱心", "彩纸", "圣诞节"], "ja": ["リアクション", "毎日の連続記録：{0}", "実績", "実績解除：{0}", "{0}/{1} 解除済み", "はじめてのタップ", "石を1回タップしよう。", "タップの達人", "石を100回タップしよう。", "1日目", "1日になろう。", "1週間", "7日になろう。", "はじめての友だち", "はじめての訪問者をつかまえよう。", "コレクター", "10種類の訪問者をつかまえよう。", "おしゃれな石", "帽子・めがね・ネックレスを同時に身につけよう。", "探検家", "8つの違う環境を訪れよう。", "チームプレイヤー", "マルチプレイのルームに参加しよう。", "連続ログイン", "3日連続でログインしよう。", "はいチーズ", "石の写真を撮ろう。", "ペットの飼い主", "ペットを選ぼう。", "ペットにする", "ペットを外す", "{0} をペットにしますか？", "決定", "あなたのペット：{0}", "ペットを外しました", "{0} があなたのペットになりました！", "ハロウィン", "バレンタインデー", "イースター", "お正月", "季節のイベント", "開催中！", "ハート", "紙吹雪", "クリスマス"]};
   Object.keys(TR).forEach(function(l){ while(TR[l].length < KEYS.length) TR[l].push(""); TR[l] = TR[l].concat(EXTRA8_TR[l] || []); });
   EXTRA8_KEYS.forEach(function(k){ KEYS.push(k); });
+  var EXTRA9_KEYS = ["St. Patrick's Day", "Thanksgiving", "April Fools", "Canada Day", "Independence Day", "Shamrocks"];
+  var EXTRA9_TR = {"fr": ["Saint-Patrick", "Action de grâce", "Poisson d'avril", "Fête du Canada", "Fête de l'Indépendance", "Trèfles"], "es": ["Día de San Patricio", "Acción de Gracias", "Día de los Inocentes", "Día de Canadá", "Día de la Independencia", "Tréboles"], "pt": ["Dia de São Patrício", "Ação de Graças", "Dia da Mentira", "Dia do Canadá", "Dia da Independência", "Trevos"], "de": ["St. Patrick's Day", "Thanksgiving", "Aprilscherz", "Kanada-Tag", "Unabhängigkeitstag", "Kleeblätter"], "it": ["San Patrizio", "Giorno del Ringraziamento", "Pesce d'aprile", "Giornata del Canada", "Giorno dell'Indipendenza", "Trifogli"], "zh": ["圣帕特里克节", "感恩节", "愚人节", "加拿大日", "独立日", "三叶草"], "ja": ["聖パトリックの祝日", "感謝祭", "エイプリルフール", "カナダデー", "独立記念日", "シャムロック"]};
+  Object.keys(TR).forEach(function(l){ while(TR[l].length < KEYS.length) TR[l].push(""); TR[l] = TR[l].concat(EXTRA9_TR[l] || []); });
+  EXTRA9_KEYS.forEach(function(k){ KEYS.push(k); });
+  var EXTRA10_KEYS = ["Duck", "Swan", "Hedgehog", "Bear", "Wolf", "Eagle", "Dolphin", "Shark", "Whale", "Pufferfish", "Lobster", "Seal", "Otter", "Sloth", "Flamingo", "Elephant", "Giraffe", "Camel", "Lion", "Crocodile", "Panda", "Koala", "T-Rex", "Dragon", "Alien", "Robot", "Dove", "Chick", "Sheep", "Turkey", "Peacock", "Horse", "Ant", "Caterpillar"];
+  var EXTRA10_TR = {"fr": ["Canard", "Cygne", "Hérisson", "Ours", "Loup", "Aigle", "Dauphin", "Requin", "Baleine", "Poisson-globe", "Homard", "Phoque", "Loutre", "Paresseux", "Flamant rose", "Éléphant", "Girafe", "Chameau", "Lion", "Crocodile", "Panda", "Koala", "T-Rex", "Dragon", "Extraterrestre", "Robot", "Colombe", "Poussin", "Mouton", "Dinde", "Paon", "Cheval", "Fourmi", "Chenille"], "es": ["Pato", "Cisne", "Erizo", "Oso", "Lobo", "Águila", "Delfín", "Tiburón", "Ballena", "Pez globo", "Langosta", "Foca", "Nutria", "Perezoso", "Flamenco", "Elefante", "Jirafa", "Camello", "León", "Cocodrilo", "Panda", "Koala", "T-Rex", "Dragón", "Alienígena", "Robot", "Paloma", "Pollito", "Oveja", "Pavo", "Pavo real", "Caballo", "Hormiga", "Oruga"], "pt": ["Pato", "Cisne", "Ouriço", "Urso", "Lobo", "Águia", "Golfinho", "Tubarão", "Baleia", "Baiacu", "Lagosta", "Foca", "Lontra", "Preguiça", "Flamingo", "Elefante", "Girafa", "Camelo", "Leão", "Crocodilo", "Panda", "Coala", "T-Rex", "Dragão", "Alienígena", "Robô", "Pomba", "Pintinho", "Ovelha", "Peru", "Pavão", "Cavalo", "Formiga", "Lagarta"], "de": ["Ente", "Schwan", "Igel", "Bär", "Wolf", "Adler", "Delfin", "Hai", "Wal", "Kugelfisch", "Hummer", "Robbe", "Otter", "Faultier", "Flamingo", "Elefant", "Giraffe", "Kamel", "Löwe", "Krokodil", "Panda", "Koala", "T-Rex", "Drache", "Außerirdischer", "Roboter", "Taube", "Küken", "Schaf", "Truthahn", "Pfau", "Pferd", "Ameise", "Raupe"], "it": ["Anatra", "Cigno", "Riccio", "Orso", "Lupo", "Aquila", "Delfino", "Squalo", "Balena", "Pesce palla", "Aragosta", "Foca", "Lontra", "Bradipo", "Fenicottero", "Elefante", "Giraffa", "Cammello", "Leone", "Coccodrillo", "Panda", "Koala", "T-Rex", "Drago", "Alieno", "Robot", "Colomba", "Pulcino", "Pecora", "Tacchino", "Pavone", "Cavallo", "Formica", "Bruco"], "zh": ["鸭子", "天鹅", "刺猬", "熊", "狼", "老鹰", "海豚", "鲨鱼", "鲸鱼", "河豚", "龙虾", "海豹", "水獭", "树懒", "火烈鸟", "大象", "长颈鹿", "骆驼", "狮子", "鳄鱼", "熊猫", "考拉", "霸王龙", "龙", "外星人", "机器人", "鸽子", "小鸡", "绵羊", "火鸡", "孔雀", "马", "蚂蚁", "毛毛虫"], "ja": ["アヒル", "白鳥", "ハリネズミ", "クマ", "オオカミ", "ワシ", "イルカ", "サメ", "クジラ", "フグ", "ロブスター", "アザラシ", "カワウソ", "ナマケモノ", "フラミンゴ", "ゾウ", "キリン", "ラクダ", "ライオン", "ワニ", "パンダ", "コアラ", "ティラノサウルス", "ドラゴン", "宇宙人", "ロボット", "ハト", "ひよこ", "ヒツジ", "七面鳥", "クジャク", "ウマ", "アリ", "イモムシ"]};
+  Object.keys(TR).forEach(function(l){ while(TR[l].length < KEYS.length) TR[l].push(""); TR[l] = TR[l].concat(EXTRA10_TR[l] || []); });
+  EXTRA10_KEYS.forEach(function(k){ KEYS.push(k); });
   var KIDX = {};
   KEYS.forEach(function(k,i){ KIDX[k] = i; });
   function tr(k){
@@ -933,7 +983,7 @@
     return "night";
   }
   function rnd(a,b){return a + Math.random()*(b-a);}
-  var METER = {rain:["🌧️","Rain"], storm:["⛈️","Rain"], bloodrain:["🩸","Blood rain"], snow:["❄️","Snow"], christmas:["🎄","Snow"], autumn:["🍂","Falling leaves"], blossom:["🌸","Petals"], candy:["🍬","Sprinkles"], valentine:["💗","Hearts"], newyear:["🎊","Confetti"], underwater:["🫧","Bubbles"], volcano:["🔥","Embers"]};
+  var METER = {rain:["🌧️","Rain"], storm:["⛈️","Rain"], bloodrain:["🩸","Blood rain"], snow:["❄️","Snow"], christmas:["🎄","Snow"], autumn:["🍂","Falling leaves"], blossom:["🌸","Petals"], candy:["🍬","Sprinkles"], valentine:["💗","Hearts"], newyear:["🎊","Confetti"], stpatrick:["☘️","Shamrocks"], thanksgiving:["🍂","Falling leaves"], aprilfools:["🎊","Confetti"], canadaday:["🍁","Falling leaves"], underwater:["🫧","Bubbles"], volcano:["🔥","Embers"]};
   function spdMult(){ return 0.3 * Math.pow(11.1, state.wx.speed/100); }
   function amtMult(){ var v = state.wx.amount; return v <= 50 ? 0.05 + 0.95*v/50 : 1 + 1.5*(v-50)/50; }
   function applySpeed(){
@@ -969,8 +1019,9 @@
   function stopFw(){ clearTimeout(fwT); fwT = null; }
   function fl2(env){ if(!state.envs || typeof state.envs !== "object") state.envs = {}; if(!state.envs[env]){ state.envs[env] = 1; save(); } }
   function fwBurst(){
-    if(shownEnv !== "newyear"){ fwT = null; return; }
-    var box = $("weather"), x = rnd(12,88), y = rnd(8,38), C = ["#ff4d6d","#ffd23a","#4dc3ff","#7dff9a","#d66bff","#ffffff"], col = C[(Math.random()*C.length)|0], n = 16, W0 = box.clientWidth || innerWidth, H0 = box.clientHeight || innerHeight;
+    var FWC = {newyear:["#ff4d6d","#ffd23a","#4dc3ff","#7dff9a","#d66bff","#ffffff"], canadaday:["#ff3b3b","#ffffff","#ff6b6b"], independence:["#ff3b3b","#ffffff","#3a86ff","#6aa8ff"]};
+    if(!FWC[shownEnv]){ fwT = null; return; }
+    var box = $("weather"), x = rnd(12,88), y = rnd(8,38), C = FWC[shownEnv], col = C[(Math.random()*C.length)|0], n = 16, W0 = box.clientWidth || innerWidth, H0 = box.clientHeight || innerHeight;
     for(var q=0;q<n;q++){
       var sp = document.createElement("i"); sp.className = "fws"; sp.style.left = (W0*x/100) + "px"; sp.style.top = (H0*y/100) + "px"; sp.style.color = sp.style.background = col;
       var ang = q/n*Math.PI*2, dist = rnd(50,95);
@@ -992,6 +1043,7 @@
     stars.innerHTML = ""; weather.innerHTML = ""; deco.innerHTML = ""; $("gdeco").innerHTML = "";
     var meter = METER[env];
     function cnt(n){ return meter ? Math.max(0, Math.round(n * amtMult())) : n; }
+    function cnt0(n){ return cnt(n); }
     function spawn(n, cls, fn){
       n = cnt(n);
       for(var q=0;q<n;q++){
@@ -1028,7 +1080,7 @@
       spawn(150,"drop",function(e){e.style.left=rnd(0,115)+"%";e.style.animationDuration=rnd(.4,.65)+"s";e.style.animationDelay=rnd(0,1)+"s";});
       el = document.createElement("div"); el.className = "flash"; el.style.animationDelay = (-rnd(0,7))+"s"; weather.appendChild(el);
     }
-    if(env === "night" || env === "moon" || env === "aurora" || env === "eclipse" || env === "space" || env === "bloodrain" || env === "christmas" || env === "halloween" || env === "newyear"){
+    if(env === "night" || env === "moon" || env === "aurora" || env === "eclipse" || env === "space" || env === "bloodrain" || env === "christmas" || env === "halloween" || env === "newyear" || env === "independence"){
       for(k=0;k<55;k++){
         el = document.createElement("div"); el.className = "star";
         el.style.left = rnd(0,100)+"%"; el.style.top = rnd(0,52)+"%";
@@ -1070,6 +1122,35 @@
     if(env === "newyear"){
       var CC = ["#ff4d6d","#ffd23a","#4dc3ff","#7dff9a","#d66bff","#fff"];
       spawn(40,"conf",function(e){ e.style.background = CC[(Math.random()*CC.length)|0]; e.style.animationDuration = rnd(6,12)+"s"; e.style.animationDelay = (-rnd(0,12))+"s"; });
+      fwT = setTimeout(fwBurst, 500);
+    }
+    function flags(list, cls){ list.forEach(function(g){ var f = document.createElement("div"); f.className = "flag " + cls; f.style.left = g[0]+"%"; f.style.top = g[1]+"%"; if(cls === "flagCA") f.textContent = "🍁"; $("gdeco").appendChild(f); }); }
+    if(env === "stpatrick"){
+      deco.innerHTML = '<div class="rainbow"></div>';
+      ground([["☘️",9,80,32],["🍀",20,90,26],["☘️",31,73,22],["🪙",68,76,20],["☘️",82,88,34],["🍀",93,77,24],["🪙",60,92,18],["🪙",12,70,18]]);
+      spawn(cnt0(18),"emo",function(e){ e.textContent = "☘️"; e.style.fontSize = rnd(14,24)+"px"; e.style.animationDuration = rnd(8,14)+"s"; e.style.animationDelay = (-rnd(0,14))+"s"; });
+    }
+    if(env === "thanksgiving"){
+      deco.innerHTML = '<div class="trees t2"></div><div class="trees t1"></div>';
+      ground([["🎃",9,80,34],["🌽",20,90,26],["🥧",31,73,22],["🦃",70,78,40],["🍂",84,88,28],["🌽",93,76,24],["🎃",58,92,24]]);
+      spawn(30,"leaf",function(e){e.style.background=LEAF[(Math.random()*LEAF.length)|0];e.style.animationDuration=rnd(7,13)+"s";e.style.animationDelay=(-rnd(0,13))+"s";});
+    }
+    if(env === "aprilfools"){
+      ground([["🤡",10,82,40],["🎭",22,90,28],["🃏",32,74,24],["🎈",70,78,32],["🤡",86,88,34],["🃏",94,76,24],["🎁",58,92,24]]);
+      var BL = ["🎈","🎈","🪁"];
+      spawn(14,"heart",function(e){ e.textContent = BL[(Math.random()*BL.length)|0]; e.style.fontSize = rnd(20,34)+"px"; e.style.animationDuration = rnd(9,15)+"s"; e.style.animationDelay = (-rnd(0,15))+"s"; });
+      var CC2 = ["#ff4d6d","#ffd23a","#4dc3ff","#7dff9a","#d66bff","#fff"];
+      spawn(30,"conf",function(e){ e.style.background = CC2[(Math.random()*CC2.length)|0]; e.style.animationDuration = rnd(6,12)+"s"; e.style.animationDelay = (-rnd(0,12))+"s"; });
+    }
+    if(env === "canadaday"){
+      flags([[12,80],[82,84]], "flagCA");
+      ground([["🍁",24,92,26],["🍁",32,74,22],["🍁",68,76,24],["🍁",93,78,28],["🍁",56,92,22]]);
+      spawn(cnt(26),"emo",function(e){ e.textContent = "🍁"; e.style.fontSize = rnd(16,26)+"px"; e.style.animationDuration = rnd(7,13)+"s"; e.style.animationDelay = (-rnd(0,13))+"s"; });
+      fwT = setTimeout(fwBurst, 600);
+    }
+    if(env === "independence"){
+      flags([[10,80],[86,86]], "flagUS");
+      ground([["🗽",72,76,48],["🎆",22,90,24],["🎇",60,92,22]]);
       fwT = setTimeout(fwBurst, 500);
     }
     if(env === "snow" || env === "christmas"){
@@ -1377,7 +1458,7 @@
     }
   }
   var ALLVIS = [], selVis = null;
-  var SPECIES = {"🦋":"Butterfly","🐦":"Bird","🐞":"Ladybug","🐝":"Bee","🐇":"Rabbit","🐌":"Snail","🦇":"Bat","🦉":"Owl","🦗":"Cricket","🐧":"Penguin","🐸":"Frog","🦎":"Lizard","🐍":"Snake","🦂":"Scorpion","🚀":"Rocket","🛸":"UFO","🐿️":"Squirrel","🦀":"Crab","🐢":"Turtle","🦊":"Fox","🐟":"Fish","🐠":"Tropical fish","🐙":"Octopus","🦜":"Parrot","🐒":"Monkey","🛰️":"Satellite","🐰":"Bunny","🦌":"Reindeer","🦄":"Unicorn","🕷️":"Spider","🐀":"Rat","👻":"Ghost"};
+  var SPECIES = {"🦋":"Butterfly","🐦":"Bird","🐞":"Ladybug","🐝":"Bee","🐇":"Rabbit","🐌":"Snail","🦇":"Bat","🦉":"Owl","🦗":"Cricket","🐧":"Penguin","🐸":"Frog","🦎":"Lizard","🐍":"Snake","🦂":"Scorpion","🚀":"Rocket","🛸":"UFO","🐿️":"Squirrel","🦀":"Crab","🐢":"Turtle","🦊":"Fox","🐟":"Fish","🐠":"Tropical fish","🐙":"Octopus","🦜":"Parrot","🐒":"Monkey","🛰️":"Satellite","🐰":"Bunny","🦌":"Reindeer","🦄":"Unicorn","🕷️":"Spider","🐀":"Rat","👻":"Ghost","🦆":"Duck","🦢":"Swan","🦔":"Hedgehog","🐻":"Bear","🐺":"Wolf","🦅":"Eagle","🐬":"Dolphin","🦈":"Shark","🐳":"Whale","🐡":"Pufferfish","🦞":"Lobster","🦭":"Seal","🦦":"Otter","🦥":"Sloth","🦩":"Flamingo","🐘":"Elephant","🦒":"Giraffe","🐪":"Camel","🦁":"Lion","🐊":"Crocodile","🐼":"Panda","🐨":"Koala","🦖":"T-Rex","🐉":"Dragon","👽":"Alien","🤖":"Robot","🕊️":"Dove","🐥":"Chick","🐑":"Sheep","🦃":"Turkey","🦚":"Peacock","🐎":"Horse","🐜":"Ant","🐛":"Caterpillar"};
   function envLabel(id){ var e = ENVS.filter(function(x){ return x.id === id; })[0]; return e ? e.icon + " " + tr(e.name) : "?"; }
   function livesIn(emoji){ return Object.keys(VIS).filter(function(k){ return VIS[k].some(function(v){ return v[0] === emoji; }); }); }
   function showVisInfo(e){
@@ -1519,7 +1600,7 @@
     snow:{wind:1}, christmas:{wind:.5, ev:[["bell",2800]]}, rain:{rain:.8}, storm:{rain:1.1, wind:.5, thunder:1}, bloodrain:{rain:.75, drone:41, wind:.2, thunder:1}, desert:{wind:.9}, moon:{drone:55},
     forest:{wind:.35, ev:[["chirp",2600]]}, beach:{waves:1}, autumn:{wind:.75, ev:[["chirp",10000]]}, blossom:{wind:.3, ev:[["chirp",2600]]},
     volcano:{rumble:1, ev:[["pop",800]]}, underwater:{under:1, ev:[["bubble",1000]]}, aurora:{wind:.3, drone:73},
-    eclipse:{wind:.15, drone:48, ev:[["cricket",800]]}, jungle:{wind:.2, ev:[["chirp",1500],["cricket",600]]}, space:{drone:60}, candy:{ev:[["bell",1500]],}, halloween:{wind:.6, drone:50, ev:[["cricket",900]]}, valentine:{wind:.15, ev:[["bell",3500]]}, easter:{wind:.3, ev:[["chirp",1800]]}, newyear:{wind:.2, ev:[["pop",1400]]}
+    eclipse:{wind:.15, drone:48, ev:[["cricket",800]]}, jungle:{wind:.2, ev:[["chirp",1500],["cricket",600]]}, space:{drone:60}, candy:{ev:[["bell",1500]],}, halloween:{wind:.6, drone:50, ev:[["cricket",900]]}, valentine:{wind:.15, ev:[["bell",3500]]}, easter:{wind:.3, ev:[["chirp",1800]]}, newyear:{wind:.2, ev:[["pop",1400]]}, stpatrick:{wind:.3, ev:[["chirp",2200]]}, thanksgiving:{wind:.75, ev:[["chirp",9000]]}, aprilfools:{ev:[["bell",1200]]}, canadaday:{wind:.35, ev:[["chirp",2400]]}, independence:{wind:.2, ev:[["pop",1000]]}
   };
   var EVT = {
     chirp:function(){ var t = AC.currentTime, f = rnd(2200,3800), n = 1 + (Math.random()*3|0); for(var i=0;i<n;i++) tone(ambBus,"sine",f,f*rnd(1.2,1.6),t+i*.13,.09,.09,.01); },
@@ -1587,7 +1668,7 @@
     space:{base:130.81, scale:[0,2,7,9], gap:[2.8,5], oct:[0,1], type:"sine", rel:3.4},
     bright:{base:392, scale:[0,2,4,7,9], gap:[.9,2], oct:[0,1], type:"triangle", rel:1}
   };
-  var MUS_ENV = {christmas:"bright", bloodrain:"minor", night:"minor", rain:"minor", storm:"minor", eclipse:"minor", volcano:"minor", space:"space", moon:"space", aurora:"space", candy:"bright", halloween:"minor", valentine:"bright", easter:"bright", newyear:"bright"};
+  var MUS_ENV = {christmas:"bright", bloodrain:"minor", night:"minor", rain:"minor", storm:"minor", eclipse:"minor", volcano:"minor", space:"space", moon:"space", aurora:"space", candy:"bright", halloween:"minor", valentine:"bright", easter:"bright", newyear:"bright", stpatrick:"bright", aprilfools:"bright", canadaday:"bright", independence:"bright", thanksgiving:"bright"};
   function startMusic(env){
     clearTimeout(musTimer);
     if(!AC) return;
@@ -1631,15 +1712,17 @@
 
   /* ---------- visitors ---------- */
   var VIS = {
-    day:[["🦋","fly"],["🐦","fly"],["🐞","walk"],["🐝","fly"]], sunrise:[["🐦","fly"],["🦋","fly"],["🐇","walk"],["🐌","walk"]], sunset:[["🐦","fly"],["🦋","fly"],["🐌","walk"]],
-    night:[["🦇","fly"],["🦉","fly"],["🦗","walk"]], snow:[["🐧","walk"],["🐇","walk"]], christmas:[["🦌","walk"],["🐇","walk"],["🐧","walk"],["🦉","fly"]], rain:[["🐸","walk"],["🐌","walk"],["🐦","fly"]],
-    desert:[["🦎","walk"],["🐍","walk"],["🦂","walk"]], moon:[["🚀","fly"],["🛸","fly"]], forest:[["🦋","fly"],["🐿️","walk"],["🐦","fly"]],
-    beach:[["🦀","walk"],["🐢","walk"],["🐦","fly"]], autumn:[["🦊","walk"],["🐿️","walk"],["🐦","fly"]], blossom:[["🦋","fly"],["🐝","fly"],["🐇","walk"]],
-    bloodrain:[["🦇","fly"],["🕷️","walk"],["🐀","walk"],["👻","fly"]], storm:[["🐸","walk"],["🐌","walk"]], volcano:[["🦎","walk"],["🦇","fly"]], underwater:[["🐟","swim"],["🐠","swim"],["🐢","swim"],["🐙","swim"]],
-    aurora:[["🦊","walk"],["🐧","walk"],["🦉","fly"]], eclipse:[["🦇","fly"],["🦉","fly"],["🦗","walk"]], jungle:[["🦜","fly"],["🐒","walk"],["🐍","walk"],["🦋","fly"]],
-    space:[["🛸","fly"],["🚀","fly"],["🛰️","fly"]], candy:[["🐰","walk"],["🦄","walk"],["🦋","fly"]],
-    halloween:[["🦇","fly"],["🦉","fly"],["🕷️","walk"],["👻","fly"],["🐀","walk"]], valentine:[["🦋","fly"],["🐦","fly"],["🐇","walk"],["🐝","fly"]],
-    easter:[["🐰","walk"],["🐇","walk"],["🦋","fly"],["🐦","fly"],["🐝","fly"]], newyear:[["🦉","fly"],["🐧","walk"],["🦊","walk"]]
+    day:[["🦋","fly"],["🐦","fly"],["🐞","walk"],["🐝","fly"],["🦅","fly"],["🕊️","fly"],["🐎","walk"],["🐜","walk"]], sunrise:[["🐦","fly"],["🦋","fly"],["🐇","walk"],["🐌","walk"]], sunset:[["🐦","fly"],["🦋","fly"],["🐌","walk"]],
+    night:[["🦇","fly"],["🦉","fly"],["🦗","walk"],["🐺","walk"]], snow:[["🐧","walk"],["🐇","walk"],["🐻","walk"],["🐺","walk"],["🦭","walk"]], christmas:[["🦌","walk"],["🐇","walk"],["🐧","walk"],["🦉","fly"]], rain:[["🐸","walk"],["🐌","walk"],["🐦","fly"],["🦆","walk"],["🦦","walk"],["🐊","walk"]],
+    desert:[["🦎","walk"],["🐍","walk"],["🦂","walk"],["🦅","fly"],["🐘","walk"],["🦒","walk"],["🐪","walk"],["🦁","walk"],["🐜","walk"]], moon:[["🚀","fly"],["🛸","fly"],["👽","fly"]], forest:[["🦋","fly"],["🐿️","walk"],["🐦","fly"],["🦔","walk"],["🐻","walk"],["🦦","walk"],["🐼","walk"],["🐨","walk"],["🐜","walk"],["🐛","walk"]],
+    beach:[["🦀","walk"],["🐢","walk"],["🐦","fly"],["🦞","walk"],["🦭","walk"],["🦦","walk"],["🦩","walk"]], autumn:[["🦊","walk"],["🐿️","walk"],["🐦","fly"],["🦔","walk"],["🐻","walk"],["🐛","walk"]], blossom:[["🦋","fly"],["🐝","fly"],["🐇","walk"],["🦆","walk"],["🦢","walk"],["🐼","walk"],["🐑","walk"],["🐛","walk"]],
+    bloodrain:[["🦇","fly"],["🕷️","walk"],["🐀","walk"],["👻","fly"]], storm:[["🐸","walk"],["🐌","walk"]], volcano:[["🦎","walk"],["🦇","fly"],["🦖","walk"],["🐉","fly"]], underwater:[["🐟","swim"],["🐠","swim"],["🐢","swim"],["🐙","swim"],["🐬","swim"],["🦈","swim"],["🐳","swim"],["🐡","swim"]],
+    aurora:[["🦊","walk"],["🐧","walk"],["🦉","fly"]], eclipse:[["🦇","fly"],["🦉","fly"],["🦗","walk"],["🐺","walk"],["🐉","fly"]], jungle:[["🦜","fly"],["🐒","walk"],["🐍","walk"],["🦋","fly"],["🦥","walk"],["🦩","walk"],["🐘","walk"],["🦒","walk"],["🦁","walk"],["🐊","walk"],["🐨","walk"],["🦖","walk"],["🦚","walk"]],
+    space:[["🛸","fly"],["🚀","fly"],["🛰️","fly"],["👽","fly"],["🤖","walk"]], candy:[["🐰","walk"],["🦄","walk"],["🦋","fly"]],
+    halloween:[["🦇","fly"],["🦉","fly"],["🕷️","walk"],["👻","fly"],["🐀","walk"],["🦔","walk"],["🐺","walk"],["🐉","fly"]], valentine:[["🦋","fly"],["🐦","fly"],["🐇","walk"],["🐝","fly"],["🦢","walk"],["🕊️","fly"]],
+    easter:[["🐰","walk"],["🐇","walk"],["🦋","fly"],["🐦","fly"],["🐝","fly"],["🦆","walk"],["🕊️","fly"],["🐥","walk"],["🐑","walk"]], newyear:[["🦉","fly"],["🐧","walk"],["🦊","walk"]],
+    stpatrick:[["🐇","walk"],["🦋","fly"],["🐦","fly"],["🐸","walk"],["🦆","walk"],["🐑","walk"]], thanksgiving:[["🦊","walk"],["🐿️","walk"],["🐦","fly"],["🐇","walk"],["🦔","walk"],["🦃","walk"]],
+    aprilfools:[["🦋","fly"],["🐦","fly"],["🐝","fly"],["🐇","walk"],["🤖","walk"],["🦚","walk"]], canadaday:[["🦌","walk"],["🐿️","walk"],["🐦","fly"],["🦋","fly"],["🐻","walk"],["🦅","fly"],["🐎","walk"]], independence:[["🦉","fly"],["🐦","fly"],["🦋","fly"],["🐇","walk"],["🦅","fly"],["🐎","walk"]]
   };
   Object.keys(VIS).forEach(function(k){ VIS[k].forEach(function(v){ if(ALLVIS.indexOf(v[0]) < 0) ALLVIS.push(v[0]); }); });
   var LANDERS = ["🦋","🐦","🐝","🦜","🦉"];
